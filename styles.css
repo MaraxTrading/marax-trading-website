@@ -99,9 +99,18 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 /* Contact and footer */
 .contact { background: var(--yellow); }
-.contact .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 64px; }
+.contact .inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-items: center; gap: 40px clamp(32px, 6vw, 96px); }
 .contact h2 { margin-bottom: 16px; font-size: clamp(36px, 4.8vw, 68px); }
-.contact p { max-width: 30em; font-size: 20px; }
+.contact p { max-width: 30em; margin-bottom: 28px; font-size: 20px; }
+.map { display: block; width: 100%; max-width: 520px; justify-self: end; overflow: hidden; background: var(--peach); }
+.map svg { display: block; width: 100%; height: auto; }
+.map-land { fill: #fff; }
+.map-borders { fill: none; stroke: var(--peach); stroke-width: 1.5; stroke-linejoin: round; }
+.map-germany { fill: var(--orange); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.map-pin { fill: var(--aubergine); stroke: #fff; stroke-width: 3; }
+.map-label { fill: var(--aubergine); }
+.map text { fill: #fff; font-size: 20px; font-weight: 600; text-anchor: middle; }
+@media (max-width: 900px) { .map { justify-self: start; } }
 .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 40px var(--gutter); background: var(--aubergine); color: #fff; font-size: 16px; }
 .footer a { font-weight: 600; }
 
